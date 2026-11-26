@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dptiboknmyklp"]
+
+[ext_resource type="PackedScene" uid="uid://ed60lwykumhf" path="res://Scenes/entities/player.tscn" id="1_6k836"]
+[ext_resource type="Script" uid="uid://coc347wykwm54" path="res://scripts/levels_scripts/level_logic_parent_script/level_logic_parent_script.gd" id="1_vbunw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7c221"]
+size = Vector2(593, 75.75)
+
+[node name="Level" type="Node2D" unique_id=1445553069]
+script = ExtResource("1_vbunw")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1649277081]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=773944328]
+position = Vector2(578.5, 428.125)
+shape = SubResource("RectangleShape2D_7c221")
+
+[node name="Entities" type="Node2D" parent="." unique_id=1746466442]
+
+[node name="Player" parent="Entities" unique_id=976527213 instance=ExtResource("1_6k836")]
+position = Vector2(534, 346)

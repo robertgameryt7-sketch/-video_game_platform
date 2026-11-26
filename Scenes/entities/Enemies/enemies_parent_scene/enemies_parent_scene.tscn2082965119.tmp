@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://oagagrwp3bg7"]
+
+[ext_resource type="Script" uid="uid://eu2cc0ku0nf3" path="res://scripts/entities_script/enemies_scripts/parent_scripts_enemies/main_scripts_of_the_enemies/parent_script_enemies.gd" id="1_rtufd"]
+[ext_resource type="Script" uid="uid://757liif3ewn" path="res://scripts/entities_script/enemies_scripts/parent_scripts_enemies/main_scripts_of_the_enemies/movement_logic_enemies.gd" id="2_dtye6"]
+[ext_resource type="Script" uid="uid://cfi3woph0vmwy" path="res://scripts/entities_script/enemies_scripts/parent_scripts_enemies/main_scripts_of_the_enemies/life_system_enemies.gd" id="3_lti0a"]
+[ext_resource type="Script" uid="uid://df8kxg0mlxw10" path="res://scripts/entities_script/enemies_scripts/parent_scripts_enemies/main_scripts_of_the_enemies/detection_logic_enemy_script.gd" id="4_0mwxo"]
+[ext_resource type="Script" uid="uid://61nllso2bb0c" path="res://scripts/entities_script/enemies_scripts/parent_scripts_enemies/main_scripts_of_the_enemies/damage_logic_enemies.gd" id="5_o4tpi"]
+
+[node name="ParentSceneEnemies" type="CharacterBody2D" unique_id=740508268 groups=["Enemies"]]
+script = ExtResource("1_rtufd")
+
+[node name="SpriteEnemies" type="Node2D" parent="." unique_id=1743623015]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="SpriteEnemies" unique_id=1512425707]
+root_node = NodePath("../..")
+
+[node name="ScriptsEnemy" type="Node2D" parent="." unique_id=1185160166]
+
+[node name="PrimaryLogicEnemies" type="Node2D" parent="ScriptsEnemy" unique_id=445507148]
+
+[node name="LifeSystemEnemies" type="Node2D" parent="ScriptsEnemy/PrimaryLogicEnemies" unique_id=1352033150]
+unique_name_in_owner = true
+script = ExtResource("3_lti0a")
+
+[node name="MovementLogicEnemies" type="Node2D" parent="ScriptsEnemy/PrimaryLogicEnemies" unique_id=1590768279]
+unique_name_in_owner = true
+script = ExtResource("2_dtye6")
+
+[node name="DetectionLogicEnemies" type="Node2D" parent="ScriptsEnemy/PrimaryLogicEnemies" unique_id=23613322]
+unique_name_in_owner = true
+script = ExtResource("4_0mwxo")
+
+[node name="DamageReceivedLogicEnemies" type="Node2D" parent="ScriptsEnemy/PrimaryLogicEnemies" unique_id=1468354912]
+unique_name_in_owner = true
+script = ExtResource("5_o4tpi")
+
+[node name="EnemyCollisionDetectors" type="Node2D" parent="." unique_id=2070385169]
+
+[node name="AreaDetectorEntity" type="Area2D" parent="EnemyCollisionDetectors" unique_id=1608587894]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyCollisionDetectors/AreaDetectorEntity" unique_id=1009288413]
+
+[node name="EnemyBodyCollision" type="CollisionShape2D" parent="." unique_id=1752689549]
+
+[connection signal="send_the_positions_of_the_enemies" from="ScriptsEnemy/PrimaryLogicEnemies/MovementLogicEnemies" to="." method="move_the_enemy_thanks_to_the_received_data"]
+[connection signal="an_entity_has_just_been_registered" from="ScriptsEnemy/PrimaryLogicEnemies/DetectionLogicEnemies" to="." method="send_enemy_current_position"]
+[connection signal="the_entity_has_just_withdrawn_from_the_collision_area" from="ScriptsEnemy/PrimaryLogicEnemies/DetectionLogicEnemies" to="." method="clean_the_target_of_the_entity_found"]
+[connection signal="the_enemy_just_lost_a_life" from="ScriptsEnemy/PrimaryLogicEnemies/DamageReceivedLogicEnemies" to="ScriptsEnemy/PrimaryLogicEnemies/LifeSystemEnemies" method="logic_of_reducing_lives"]
+[connection signal="body_entered" from="EnemyCollisionDetectors/AreaDetectorEntity" to="ScriptsEnemy/PrimaryLogicEnemies/DetectionLogicEnemies" method="an_entity_was_detected_from_the_enemy_detection_area"]
+[connection signal="body_exited" from="EnemyCollisionDetectors/AreaDetectorEntity" to="ScriptsEnemy/PrimaryLogicEnemies/DetectionLogicEnemies" method="entity_has_just_left_the_enemy_detection_area"]

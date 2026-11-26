@@ -1,0 +1,195 @@
+[gd_scene format=3 uid="uid://dbwb0qjv700rd"]
+
+[ext_resource type="PackedScene" uid="uid://oagagrwp3bg7" path="res://Scenes/entities/Enemies/enemies_parent_scene/enemies_parent_scene.tscn" id="1_503f5"]
+[ext_resource type="Script" uid="uid://bq4hfmdjupss8" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/script_parent_of_the_enemy_drone.gd" id="2_bx3td"]
+[ext_resource type="Texture2D" uid="uid://vyr0ks75oxum" path="res://graphics/characters/drone.png" id="2_crvjr"]
+[ext_resource type="Texture2D" uid="uid://bav7n447bnsa5" path="res://graphics/bullets/explosion.png" id="4_vwyak"]
+[ext_resource type="Script" uid="uid://bnlmq67clmfsp" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/movement_logic_drone.gd" id="6_y4mso"]
+[ext_resource type="Script" uid="uid://ld6pkdy4ptcy" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/detection_logic_enemy_drone_script.gd" id="7_7djpf"]
+[ext_resource type="Script" uid="uid://8hdti411mynm" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/animation_logic_drone_script.gd" id="8_dbuqd"]
+[ext_resource type="Script" uid="uid://fjr2p46nwtkd" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/attack_logic_drone.gd" id="8_y4mso"]
+[ext_resource type="Script" uid="uid://c1arq5l8n8waq" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/life_system_drone_script.gd" id="10_7djpf"]
+[ext_resource type="Script" uid="uid://d2c4cguv7wxr3" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/animation_lights_logic_drone.gd" id="10_jnl50"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fgus4"]
+atlas = ExtResource("4_vwyak")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dbuqd"]
+atlas = ExtResource("4_vwyak")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4mso"]
+atlas = ExtResource("4_vwyak")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7djpf"]
+atlas = ExtResource("4_vwyak")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jnl50"]
+atlas = ExtResource("4_vwyak")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q0qnw"]
+atlas = ExtResource("4_vwyak")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ru0dc"]
+atlas = ExtResource("4_vwyak")
+region = Rect2(288, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bkc7r"]
+atlas = ExtResource("4_vwyak")
+region = Rect2(336, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pvisw"]
+atlas = ExtResource("2_crvjr")
+region = Rect2(0, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_81gk3"]
+atlas = ExtResource("2_crvjr")
+region = Rect2(32, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bx3td"]
+atlas = ExtResource("2_crvjr")
+region = Rect2(64, 0, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vwyak"]
+atlas = ExtResource("2_crvjr")
+region = Rect2(96, 0, 32, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ray1q"]
+animations = [{
+"frames": [{
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_fgus4")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_dbuqd")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_y4mso")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_7djpf")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_jnl50")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_q0qnw")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_ru0dc")
+}, {
+"duration": 0.5,
+"texture": SubResource("AtlasTexture_bkc7r")
+}],
+"loop": 0,
+"name": &"explosion_animation_drone",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pvisw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_81gk3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bx3td")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vwyak")
+}],
+"loop": 1,
+"name": &"normal_animation_drone",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dbuqd"]
+radius = 139.30183
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vwyak"]
+radius = 21.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_y4mso"]
+radius = 13.0
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_7djpf"]
+load_path = "res://.godot/imported/main.png-bb9b56a4e788cfc5a8fa8e1c274871c7.ctex"
+
+[node name="Drone" unique_id=740508268 groups=["Drones"] instance=ExtResource("1_503f5")]
+collision_layer = 4
+collision_mask = 11
+script = ExtResource("2_bx3td")
+
+[node name="AnimationDrone" type="AnimatedSprite2D" parent="SpriteEnemies" parent_id_path=PackedInt32Array(1743623015) index="1" unique_id=1196915356]
+sprite_frames = SubResource("SpriteFrames_ray1q")
+animation = &"normal_animation_drone"
+autoplay = "normal_animation_drone"
+
+[node name="LifeSystemEnemies" parent="ScriptsEnemy/PrimaryLogicEnemies" parent_id_path=PackedInt32Array(445507148) index="0" unique_id=1352033150]
+script = ExtResource("10_7djpf")
+life_of_the_enemy = 0
+
+[node name="MovementLogicEnemies" parent="ScriptsEnemy/PrimaryLogicEnemies" parent_id_path=PackedInt32Array(445507148) index="1" unique_id=1590768279]
+script = ExtResource("6_y4mso")
+
+[node name="DetectionLogicEnemies" parent="ScriptsEnemy/PrimaryLogicEnemies" parent_id_path=PackedInt32Array(445507148) index="2" unique_id=23613322]
+script = ExtResource("7_7djpf")
+
+[node name="Enemy\'sOwnScripts" type="Node2D" parent="ScriptsEnemy" parent_id_path=PackedInt32Array(1185160166) index="1" unique_id=259115512]
+
+[node name="AnimationLogicDrone" type="Node2D" parent="ScriptsEnemy/Enemy\'sOwnScripts" index="0" unique_id=920335691]
+unique_name_in_owner = true
+script = ExtResource("8_dbuqd")
+
+[node name="AnimationLightsLogicDrone" type="Node2D" parent="ScriptsEnemy/Enemy\'sOwnScripts/AnimationLogicDrone" index="0" unique_id=1394272779]
+script = ExtResource("10_jnl50")
+
+[node name="AttackLogicDrone" type="Node2D" parent="ScriptsEnemy/Enemy\'sOwnScripts" index="1" unique_id=140897863]
+unique_name_in_owner = true
+script = ExtResource("8_y4mso")
+
+[node name="AreaDetectorEntity" parent="EnemyCollisionDetectors" parent_id_path=PackedInt32Array(2070385169) index="0" unique_id=1608587894]
+visible = false
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" parent="EnemyCollisionDetectors/AreaDetectorEntity" index="0" unique_id=1009288413]
+shape = SubResource("CircleShape2D_dbuqd")
+
+[node name="CollisionDrones" type="Node2D" parent="EnemyCollisionDetectors" parent_id_path=PackedInt32Array(2070385169) index="1" unique_id=1983841136]
+visible = false
+
+[node name="CollisionExplosionArea" type="Area2D" parent="EnemyCollisionDetectors/CollisionDrones" index="0" unique_id=946959917]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyCollisionDetectors/CollisionDrones/CollisionExplosionArea" index="0" unique_id=1990320699]
+shape = SubResource("CircleShape2D_vwyak")
+
+[node name="TimersDrone" type="Node2D" parent="." index="4" unique_id=1118766038]
+
+[node name="AttackTimePlayer" type="Timer" parent="TimersDrone" index="0" unique_id=1116156353]
+wait_time = 0.5
+
+[node name="EnemyBodyCollision" parent="." index="5" unique_id=1752689549]
+visible = false
+shape = SubResource("CircleShape2D_y4mso")
+
+[node name="LightingStructureDrone" type="Node2D" parent="." index="6" unique_id=1496418514]
+
+[node name="DroneHeadlight" type="PointLight2D" parent="LightingStructureDrone" index="0" unique_id=489428360]
+unique_name_in_owner = true
+position = Vector2(-2.51, 1.715)
+scale = Vector2(-0.026, -0.026)
+color = Color(0.7720125, 0, 0.17121357, 1)
+energy = 16.0
+texture = SubResource("CompressedTexture2D_7djpf")
+
+[connection signal="the_drone_lost_all_its_lives" from="ScriptsEnemy/PrimaryLogicEnemies/LifeSystemEnemies" to="ScriptsEnemy/Enemy\'sOwnScripts/AnimationLogicDrone" method="the_drone_just_lost_all_its_lives"]
+[connection signal="body_entered" from="EnemyCollisionDetectors/CollisionDrones/CollisionExplosionArea" to="ScriptsEnemy/PrimaryLogicEnemies/DetectionLogicEnemies" method="the_enemy_has_just_detected_a_collision_with_an_entity"]
+[connection signal="timeout" from="TimersDrone/AttackTimePlayer" to="ScriptsEnemy/Enemy\'sOwnScripts/AttackLogicDrone" method="the_enemy_can_launch_an_attack"]

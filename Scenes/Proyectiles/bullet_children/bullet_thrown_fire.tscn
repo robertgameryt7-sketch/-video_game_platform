@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://1tf015v5j6e"]
+
+[ext_resource type="PackedScene" uid="uid://dfdv7kblt32d4" path="res://Scenes/Proyectiles/bullet_thrown.tscn" id="1_b8v8p"]
+
+[node name="FireBullet" unique_id=556332350 instance=ExtResource("1_b8v8p")]
+script = null
