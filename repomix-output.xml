@@ -3985,7 +3985,10 @@ autoplay = "normal_animation_drone"
 
 [node name="LifeSystemEnemies" parent="ScriptsEnemy/PrimaryLogicEnemies" parent_id_path=PackedInt32Array(445507148) index="0" unique_id=1352033150]
 script = ExtResource("10_7djpf")
-life_of_the_enemy = 0
+max_health = 3
+invulnerability_timer = Object(Timer,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","process_callback":1,"wait_time":0.8,"one_shot":false,"autostart":false,"ignore_time_scale":false,"script":null)
+
+invulnerability_time = 0.8
 
 [node name="MovementLogicEnemies" parent="ScriptsEnemy/PrimaryLogicEnemies" parent_id_path=PackedInt32Array(445507148) index="1" unique_id=1590768279]
 script = ExtResource("6_y4mso")
@@ -3993,16 +3996,16 @@ script = ExtResource("6_y4mso")
 [node name="DetectionLogicEnemies" parent="ScriptsEnemy/PrimaryLogicEnemies" parent_id_path=PackedInt32Array(445507148) index="2" unique_id=23613322]
 script = ExtResource("7_7djpf")
 
-[node name="Enemy\'sOwnScripts" type="Node2D" parent="ScriptsEnemy" parent_id_path=PackedInt32Array(1185160166) index="1" unique_id=259115512]
+[node name="EnemyOwnScripts" type="Node2D" parent="ScriptsEnemy" parent_id_path=PackedInt32Array(1185160166) index="1" unique_id=259115512]
 
-[node name="AnimationLogicDrone" type="Node2D" parent="ScriptsEnemy/Enemy\'sOwnScripts" index="0" unique_id=920335691]
+[node name="AnimationLogicDrone" type="Node2D" parent="ScriptsEnemy/EnemyOwnScripts" index="0" unique_id=920335691]
 unique_name_in_owner = true
 script = ExtResource("8_dbuqd")
 
-[node name="AnimationLightsLogicDrone" type="Node2D" parent="ScriptsEnemy/Enemy\'sOwnScripts/AnimationLogicDrone" index="0" unique_id=1394272779]
+[node name="AnimationLightsLogicDrone" type="Node2D" parent="ScriptsEnemy/EnemyOwnScripts/AnimationLogicDrone" index="0" unique_id=1394272779]
 script = ExtResource("10_jnl50")
 
-[node name="AttackLogicDrone" type="Node2D" parent="ScriptsEnemy/Enemy\'sOwnScripts" index="1" unique_id=140897863]
+[node name="AttackLogicDrone" type="Node2D" parent="ScriptsEnemy/EnemyOwnScripts" index="1" unique_id=140897863]
 unique_name_in_owner = true
 script = ExtResource("8_y4mso")
 
@@ -4018,6 +4021,7 @@ shape = SubResource("CircleShape2D_dbuqd")
 visible = false
 
 [node name="CollisionExplosionArea" type="Area2D" parent="EnemyCollisionDetectors/CollisionDrones" index="0" unique_id=946959917]
+unique_name_in_owner = true
 collision_layer = 0
 collision_mask = 2
 
@@ -4028,6 +4032,9 @@ shape = SubResource("CircleShape2D_vwyak")
 
 [node name="AttackTimePlayer" type="Timer" parent="TimersDrone" index="0" unique_id=1116156353]
 wait_time = 0.5
+
+[node name="invincibilityTimeDrone" type="Timer" parent="TimersDrone" index="1" unique_id=2105850480]
+wait_time = 0.8
 
 [node name="EnemyBodyCollision" parent="." index="5" unique_id=1752689549]
 visible = false
@@ -4043,9 +4050,7 @@ color = Color(0.7720125, 0, 0.17121357, 1)
 energy = 16.0
 texture = SubResource("CompressedTexture2D_7djpf")
 
-[connection signal="the_drone_lost_all_its_lives" from="ScriptsEnemy/PrimaryLogicEnemies/LifeSystemEnemies" to="ScriptsEnemy/Enemy\'sOwnScripts/AnimationLogicDrone" method="the_drone_just_lost_all_its_lives"]
-[connection signal="body_entered" from="EnemyCollisionDetectors/CollisionDrones/CollisionExplosionArea" to="ScriptsEnemy/PrimaryLogicEnemies/DetectionLogicEnemies" method="the_enemy_has_just_detected_a_collision_with_an_entity"]
-[connection signal="timeout" from="TimersDrone/AttackTimePlayer" to="ScriptsEnemy/Enemy\'sOwnScripts/AttackLogicDrone" method="the_enemy_can_launch_an_attack"]
+[connection signal="timeout" from="TimersDrone/AttackTimePlayer" to="ScriptsEnemy/EnemyOwnScripts/AttackLogicDrone" method="the_enemy_can_launch_an_attack"]
 </file>
 
 <file path="Scenes/entities/Enemies/scenes_of_all_different_types_of_enemies/enemy_drone.tscn11468298776.tmp">
@@ -7916,7 +7921,6 @@ shape = SubResource("CapsuleShape2D_itwt2")
 [ext_resource type="Script" uid="uid://c2i2ewqu6abmt" path="res://scripts/ui/ui_player_scripts/ui_player_parent_script.gd" id="7_jd4ua"]
 [ext_resource type="Script" uid="uid://ddg6sgipno7o" path="res://scripts/camera_scripts/player_camera_collision_detector.gd" id="8_0n7qn"]
 [ext_resource type="Script" uid="uid://luk6lh66grbs" path="res://scripts/ui/ui_player_scripts/ui_animation_logic_player.gd" id="8_ruebk"]
-[ext_resource type="Texture2D" uid="uid://dijla4pisrrw8" path="res://graphics/lights/main.png" id="13_kx03k"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ray1q"]
 height = 32.0
@@ -8025,6 +8029,7 @@ unique_name_in_owner = true
 script = ExtResource("6_kx03k")
 max_health = 3
 invulnerability_timer = NodePath("../../Timers/PlayerInvulnerabilityTimer")
+invulnerability_time = 0.5
 
 [node name="Timers" type="Node" parent="." unique_id=1339533282]
 
@@ -8094,14 +8099,6 @@ script = ExtResource("8_ruebk")
 [node name="AimMarker" type="Sprite2D" parent="UIPlayer" unique_id=1639974676]
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("7_0bti5")
-
-[node name="PointLight2D" type="PointLight2D" parent="." unique_id=589666951]
-light_mask = 0
-visibility_layer = 0
-scale = Vector2(0.601, 0.589)
-energy = 1.38
-texture = ExtResource("13_kx03k")
-texture_scale = 1.51
 </file>
 
 <file path="Scenes/entities/player.tscn39890318027.tmp">
@@ -11001,11 +10998,6 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
-
-[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=232407076]
-color = Color(0.22670749, 0.22670749, 0.22670746, 1)
-blend_mode = 2
-shadow_enabled = true
 
 [node name="LightingStructure" type="Node2D" parent="." unique_id=2089040152]
 
@@ -15941,8 +15933,12 @@ signal the_drone_explosion_animation_has_just_finished()
 
 func _ready() -> void:
 	damage_logic_drone_script.connect("warning_of_the_drone_explosion", activate_drone_explosion_animation)
-	detection_logic_enemy.connect("the_drone_just_exploded_due_to_collision_with_a_entity", activate_drone_explosion_animation)
-	life_system_enemies.connect("the_drone_lost_all_its_lives", activate_drone_explosion_animation)
+	detection_logic_enemy.connect("the_drone_is_going_to_explode", activate_drone_explosion_animation)
+	life_system_enemies.connect("the_entity_has_just_died", activate_drone_explosion_animation)
+
+# Esta función se encarga de reproducir la animación de explosión del drone cuando  es llamada. Además de avisar cuando la animación de explosión haya finalizado.
+# Va a emitir la señal de  "the_drone_explosion_animation_has_just_finished" para indicar que la explosión del drone acaba de finalizar.
+# Esto sirve para indicar al script del characterBody2D de la entidad realiza el metodo qu
 
 func activate_drone_explosion_animation() -> void:
 	animations_sprites_drone.play("explosion_animation_drone")
@@ -16008,15 +16004,17 @@ uid://b56iq7scg3os8
 <file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/detection_logic_enemy_drone_script.gd">
 extends DetectionLogicEnemyScript
 
-signal the_drone_just_exploded_due_to_collision_with_a_entity()
+signal the_drone_is_going_to_explode
 
+@onready var collision_explosion_area: Area2D = %CollisionExplosionArea
+
+func _ready() -> void:
+	collision_explosion_area.connect("body_entered",the_enemy_has_just_detected_a_collision_with_an_entity)
 
 
 func the_enemy_has_just_detected_a_collision_with_an_entity(entity_collision: Node2D) -> void:
 	if entity_collision.is_in_group("Characters_controlled_by_the_player"):
-		emit_signal("the_drone_just_exploded_due_to_collision_with_a_entity")
-	else:
-		return
+		emit_signal("the_drone_is_going_to_explode")
 </file>
 
 <file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/detection_logic_enemy_drone_script.gd.uid">
@@ -16024,19 +16022,14 @@ uid://ld6pkdy4ptcy
 </file>
 
 <file path="scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_drone_scripts/life_system_drone_script.gd">
-extends LifeSystemEnemies
+extends LogicLifeSystemEntity
 
-signal the_drone_lost_all_its_lives()
+@onready var detection_logic_enemy: Node2D = %DetectionLogicEnemies
 
 func _ready() -> void:
-	life_of_the_enemy = 3
+	
 
-# Esta función esta siendo recordarda para el drone ya que va  a ser escuchado por el script de animaciones para una vez termine la animación se diriga al script padre para desaparecer al jugador
-func logic_of_how_many_lives_does_the_enemy_have() -> void:
-	if life_of_the_enemy <= 0:
-		emit_signal("the_drone_lost_all_its_lives")
-
-func the_enemy_just_exploded_due_to_collision_with_the_player() -> void:
+func drone_is_going_to_make_an_explosion_next_to_an_entity() -> void:
 	pass
 </file>
 
@@ -16084,7 +16077,7 @@ func _ready() -> void:
 	animation_logic_drone_script.connect("the_drone_explosion_animation_has_just_finished", destroy_drone_after_the_explosion_animation)
 	movement_logic_enemy.connect("send_enemy_target_movement", perform_movement_received_from_the_enemy)
 
-# Funciones dedicadas a realizar la logica de daño recibido del Drone
+# Esta función se dedica a realizar el metodo "queue_free". Para desaparecer a la entidad para que ya no realice sus funciones programadas. En otras palabras acaba de morir.
 func destroy_drone_after_the_explosion_animation() -> void:
 	queue_free()
 
@@ -16142,7 +16135,7 @@ func _ready() -> void:
 	animated_sprite_2d_nagonford.connect("animation_finished", the_enemy_animation_has_just_finished)
 	detection_logic_enemy.connect("an_entity_has_just_been_registered", the_enemy_can_chase_the_entity)
 	detection_logic_enemy.connect("the_entity_has_just_withdrawn_from_the_collision_area", the_enemy_cannot_chase_the_entity)
-	life_system_enemy.connect("damage_done", the_enemy_just_lost_a_life)
+	life_system_enemy.connect("damage_was_done_to_the_entity", the_enemy_just_lost_a_life)
 	attack_logic_nagonford.connect("attack_started", the_enemy_has_just_attacked)
 	attack_logic_nagonford.connect("attack_ended", func() -> void: the_enemy_is_attacking = false)
 	life_system_enemy.connect("the_entity_has_just_died", func() -> void: the_enemy_just_died = start_death_animation(true))
@@ -16292,7 +16285,7 @@ func _ready() -> void:
 	detection_logic_enemy.connect("an_entity_has_just_been_registered", receive_the_data_from_the_target_entity)
 	detection_logic_enemy.connect("the_entity_has_just_withdrawn_from_the_collision_area", forget_the_entity_data)
 	detection_logic_enemy.connect("an_entity_has_just_entered_the_attack_area", an_entity_has_just_entered_the_collision_range)
-	life_system_enemy.connect("damage_done", _on_enemy_hurt)
+	life_system_enemy.connect("damage_was_done_to_the_entity", _on_enemy_hurt)
 	animation_sprite_2d.connect("frame_changed", _on_sprite_frame_changed)
 	animation_sprite_2d.connect("animation_finished", _on_sprite_animation_finished)
 	_cool_down_timer.timeout.connect(_on_cool_down_finished)
@@ -16478,6 +16471,8 @@ extends LogicLifeSystemEntity
 # Necesitamos el script de animation_logica_nagonford para mandar a llamarla dependiendo de lo que este script necesita avisarle.
 @onready var animation_logic_nagonford: Node2D =  %AnimationLogicNagonFord
 
+var the_entity_is_invincible: bool = false
+
 # Esta variable booleana sirve para verificar si el enemigo se encuentra en el estado de invencible actualmente. 
 # El estado de invencible sirve para que el jugador no puede matar al enemigo de manera muy rapida. Esperando aproximadamente medio segundo para poder volver a atacarlo.
 
@@ -16485,6 +16480,9 @@ func  _ready() -> void:
 	current_health = max_health
 	animation_logic_nagonford.connect("the_damage_animation_received_has_just_started",  the_entity_is_going_to_be_invincible)
 	animation_logic_nagonford.connect("the_animation_of_damage_received_just_finished", the_entity_is_no_longer_invincible)
+
+func _process(_delta: float) -> void:
+	print(the_entity_is_invincible)
 
 # Esta función se dedica a modificar la variable booleana the_entity_is_invincible a true. Lo cual significa que la entidad acaba de volverse invencible.
 # La función es llamada cuando la animación es el estado de herido. Atravez de una señal desde el script  animation_logic_nagonford.
@@ -16533,17 +16531,11 @@ var the_enemy_cannot_move_when_damaged_it: bool = false:
 			return
 
 func _ready() -> void:
-	life_system_enemy.connect("damage_done", stop_the_enemy_movement)
+	life_system_enemy.connect("damage_was_done_to_the_entity", stop_the_enemy_movement)
 	life_system_enemy.connect("the_entity_has_just_died", stop_the_enemy_movement)
 	recovery_from_damage_nagonford.connect("timeout", return_to_normality_the_enemy_movement)
 	attack_logic_nagonford.connect("attack_started", func() -> void: the_enemy_is_attacking = true)
 	attack_logic_nagonford.connect("attack_ended", func() -> void: the_enemy_is_attacking = false)
-
-func _physics_process(_delta: float) -> void:
-	#print("valor de the_enemy_cannot_move_when_damaged_it ", the_enemy_cannot_move_when_damaged_it)
-	#print("valor de the_enemy_is_attacking ", the_enemy_is_attacking)
-	#print("Valor de la función si el jugador esta en ataque de rango ", attack_logic_nagonford.is_target_in_attack_range()) 
-	checker_if_the_enemy_can_move()
 
 @warning_ignore("unused_parameter")
 func stop_the_enemy_movement() -> void:
@@ -16566,6 +16558,7 @@ func logic_for_stopping_the_enemy_movement() -> void:
 	send_the_calculated_speed(enemy_target_movement)
 
 func move_nagonford_towards_the_player() -> void:
+	print("Te estas ejecutando?")
 	if parent_script_enemy != null and is_instance_valid(parent_script_enemy):
 		var current_velocity = parent_script_enemy.velocity
 		logic_calculates_of_the_enemy_objective_movement(current_velocity)
@@ -16674,9 +16667,7 @@ signal the_enemy_just_moved()
 
 @onready var parent_script_enemy: CharacterBody2D = $"../../.."
 
-@export var speed_of_the_enemy: float = 50.00
-
-
+@export var speed_of_the_enemy: float 
 
 var target_entity: CharacterBody2D = null
 
@@ -16685,6 +16676,10 @@ func  obtain_the_objective_position_of_the_entity(registered_entity: CharacterBo
 
 func clean_the_target_of_the_entity_data() -> void:
 	target_entity = null
+
+func perform_enemy_movement_towards_the_player() -> void:
+	if target_entity != null and is_instance_valid(target_entity):
+		pass
 </file>
 
 <file path="scripts/entities_script/enemies_scripts/parent_scripts_enemies/main_scripts_of_the_enemies/movement_logic_enemies.gd.uid">
@@ -16702,10 +16697,8 @@ signal send_the_parent_script_data_to_all_child_scripts(enemy_structure_body: Ch
 @onready var detection_logic_enemies_script: Node2D = %DetectionLogicEnemies
 @onready var life_system_enemy: Node2D = %LifeSystemEnemies
 
-
 func _ready() -> void:
 	inject_all_the_data_into_itself_to_send_it_to_other_scripts()
-
 
 func inject_all_the_data_into_itself_to_send_it_to_other_scripts() -> void:
 	var primary_enemy_data: CharacterBody2D = self
@@ -16861,14 +16854,6 @@ uid://dbmnyav1byqwj
 
 <file path="scripts/entities_script/player_scripts/children_player_scripts/life_system_player.gd">
 extends  LogicLifeSystemEntity
-
-func _ready() -> void:
-	invulnerability_timer.connect("timeout", the_entity_is_no_longer_invincible)
-	
-
-func the_entity_is_no_longer_invincible(): 
-	if the_entity_is_invincible == true:
-		the_entity_is_invincible = false
 </file>
 
 <file path="scripts/entities_script/player_scripts/children_player_scripts/life_system_player.gd.uid">
@@ -16943,7 +16928,7 @@ signal new_player_animation_due_to_movement_change(new_animation: String, pos: V
 @onready var move_logic_player: Node2D = %MoveLogicPlayer
 @onready var gravity_logic_player_script: Node2D = %GravityLogicPlayer
 @onready var attack_logic_player_script: Node2D = %AttackLogicPlayer
-@onready var lifes_logic_player: Node2D = $ %LifesLogicPlayer
+@onready var lifes_logic_player: Node2D = $ %LifeSystemPlayer
 
 var previous_player_position: Vector2
 
@@ -16952,7 +16937,7 @@ func _ready() -> void:
 	move_logic_player.connect("calculated_jump", get_player_jump)
 	gravity_logic_player_script.connect("apply_gravity_player", apply_gravity_player)
 	attack_logic_player_script.connect("attack_warning_from_player", response_to_having_fired_a_bullet_from_the_player)
-	lifes_logic_player.connect("health_changed", the_player_life_has_changed)
+	lifes_logic_player.connect("damage_was_done_to_the_entity", the_player_life_has_changed)
 	lifes_logic_player.connect("the_entity_has_just_died", player_just_died)
 
 # Respuestas acercas del movimiento del jugador de parte de los scripts de parent_player_script
@@ -17019,48 +17004,21 @@ signal the_entity_has_just_died()
 # Esta variable a exportar sirve como verificación a los segundos los segundos los cuales tiene que tener la variable invulnerability_timer
 @export var invulnerability_time: float
 
-# Esta variable se encarga de almacenar la vida total la cual tiene la entidad dependiendo de toda la logicaa que sucede dentro del código.
+# Esta variable se encarga de almacenar la vida total la cual tiene la entidad dependiendo de toda la logica que sucede dentro del código.
 # Esta variable siempre va  a tener el valor de max_health al empezar el videojuego
 # Es una variable de tipo Float para diferentes tipos de enemigos los cuales necesiten un formato distinto de vidas.
 # Para asegurar que el nuevo valor de la variable (dependiendo si  es modificada dependiendo de la logica del script) se vuelve de manera global el nuevo dato. realizamos el metodo set() el cual tiene como objetivo retornar el nuevo valor de la variable de manera global en al función return_to_the_new_life_of_the_entity y el parametro el cual se le este pasando es el nuevo valor de vida de la entidad.
 
-var current_health: int:
-	set(new_entity_life_value):
-		if current_health == new_entity_life_value:
-			return
-		current_health = return_to_the_new_life_of_the_entity(new_entity_life_value)
-
-var the_entity_is_invincible: bool = false:
-	set(new_boolean_value):
-		the_entity_is_invincible = return_the_entity_is_invincible(new_boolean_value)
+var current_health: int
 
 func  _ready() -> void:
 	current_health = max_health
 
-# Esta función sirve como apoyo para modificar la variable current_health a nivel de todo el script. Dependiendo del parametro que reciba "new_entity_life_value"
-
-# Esta función tiene la responsabilidad de retornar a nivel global el nuevo valor de la variable "the_entity_is_invincible" dependiendo del valor el cual se le haya asignado en la logica de nuestro script.
-# Parametros: Nuevo valor booleando de la variable "new_entity_value"
-# Si el nuevo valor es verdadero va a retornar True
-# Si no es el caso va a retornar false
-
-func return_the_entity_is_invincible(new_value) -> bool:
-	if new_value == true:
-		return true
-	else: 
-		return false
-
-func return_to_the_new_life_of_the_entity(new_entity_life_value) -> int:
-	current_health = new_entity_life_value
-	return current_health
-
-
 func take_damage(amount: int) -> void:
-	if enemy_damage_check(amount) or is_invincible_the_entity() == false:
+	if enemy_damage_check(amount) or is_invincible_the_entity():
 		return 
 	else:
 		current_health = subtract_the_new_life_of_the_entity(amount)
-		the_entity_is_invincible = true
 		invulnerability_timer.start()
 		life_event_notifier()
 
@@ -17076,8 +17034,8 @@ func life_event_notifier() -> void:
 
 # Esta función se dedica a restar dependiendo del parametro que reciba (amount_of_damage) a la variable global "current_health", retornando el nuevo valor que va a recibir current_health a valor global.
 
-func subtract_the_new_life_of_the_entity(amount_of_damage) -> int:
-	current_health -= amount_of_damage
+func subtract_the_new_life_of_the_entity(amount) -> int:
+	current_health = mini(current_health - amount, max_health)
 	return current_health
 
 # Esta función booleana tiene el proposito de verificar si la variable current_health tiene un valor negativo o es igual a cero lo ual significa que la entidad acaba de morir.
@@ -17097,10 +17055,8 @@ func is_dead_the_entity() -> bool:
 
 func is_invincible_the_entity() -> bool:
 	if invulnerability_timer.time_left <  invulnerability_time:
-		print("El condicional de la función is_invincible_the_entity es igual a true", invulnerability_timer.time_left)
 		return true
 	else:
-		print("El condicional de la función is_invincible_the_entity es igual a false", invulnerability_timer.time_left)
 		return false
 
 # Esta función se dedica a verificar dependiendo del valor del parametro que recibie "amount". Si se puede realizar una logica respectiva en el codigo

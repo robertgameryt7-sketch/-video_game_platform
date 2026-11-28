@@ -17,16 +17,17 @@ var the_enemy_cannot_move_when_damaged_it: bool = false:
 			return
 
 func _ready() -> void:
-	life_system_enemy.connect("damage_done", stop_the_enemy_movement)
+	life_system_enemy.connect("damage_was_done_to_the_entity", stop_the_enemy_movement)
 	life_system_enemy.connect("the_entity_has_just_died", stop_the_enemy_movement)
 	recovery_from_damage_nagonford.connect("timeout", return_to_normality_the_enemy_movement)
 	attack_logic_nagonford.connect("attack_started", func() -> void: the_enemy_is_attacking = true)
 	attack_logic_nagonford.connect("attack_ended", func() -> void: the_enemy_is_attacking = false)
 
-func _physics_process(_delta: float) -> void:
-	#print("valor de the_enemy_cannot_move_when_damaged_it ", the_enemy_cannot_move_when_damaged_it)
-	#print("valor de the_enemy_is_attacking ", the_enemy_is_attacking)
-	#print("Valor de la función si el jugador esta en ataque de rango ", attack_logic_nagonford.is_target_in_attack_range()) 
+# En esta función proccess. Va a dedicarse a llamar cada 60 frames a la función "checker_if_the_enemy_can_move". Para validar si el enemigo se puede mover hacia el jugador. 
+# No va a utilizar el parametro "delta". No lo necesitamos.
+# Para tener un mayor contexto de porque realizamos esto. Ver la función "checker_if_the_enemy_can_move".
+
+func _process(_delta: float) -> void:
 	checker_if_the_enemy_can_move()
 
 @warning_ignore("unused_parameter")
@@ -38,6 +39,11 @@ func set_timer_when_the_enemy_stops() -> void:
 
 func return_to_normality_the_enemy_movement() -> void:
 	the_enemy_cannot_move_when_damaged_it = false
+
+# Esta función se dedica revisar atravez de las dos variables booleana y una mandada hacia una función del script attack_logic_nagonford, "is_target_in_attack_range", la cual de igual manera va a retornar un valor booleano. 
+# Si el valor de las tres variables son "True".
+# Va a ejecutar a la función  "logic_for_stopping_the_enemy_movement". La cual detiene el movimiento del enemigo dando a entender que ya no esta persiguiendo al enemigo. (Para más información ver la función logic_for_stopping_the_enemy_movement)
+# Si no es el caso va a ejecutar la función "move_nagonford_towards_the_player". La cual va a mover al enemigo según el calculo desde la posición del enemigo a la posición del jugador(Persiguirlo para atacarlo). (Para más información ver la función move_nagonford_towards_the_player)
 
 func checker_if_the_enemy_can_move() -> void:
 	if the_enemy_cannot_move_when_damaged_it == true or the_enemy_is_attacking == true or attack_logic_nagonford.is_target_in_attack_range():

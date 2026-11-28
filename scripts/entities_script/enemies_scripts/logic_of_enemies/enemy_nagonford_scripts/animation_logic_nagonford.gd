@@ -24,7 +24,11 @@ var current_enemy_animation: int = 1:
 			current_enemy_animation = new_animation_of_the_enemy 
 			change_enemy_animation(new_animation_of_the_enemy)
 
-var the_enemy_is_attacking: bool = false
+var the_enemy_is_attacking: bool = false:
+	set(new_boolean_value):
+		if new_boolean_value != the_enemy_is_attacking:
+			the_enemy_is_attacking = new_boolean_value
+			print(new_boolean_value)
 
 # Esta variable booleana sirve para detectar si el enemigo se encuentre herido en ese preciso momento para que según la logica del script
 # Podemos verificar si el enemigo se encuentre herido.
@@ -43,7 +47,7 @@ func _ready() -> void:
 	animated_sprite_2d_nagonford.connect("animation_finished", the_enemy_animation_has_just_finished)
 	detection_logic_enemy.connect("an_entity_has_just_been_registered", the_enemy_can_chase_the_entity)
 	detection_logic_enemy.connect("the_entity_has_just_withdrawn_from_the_collision_area", the_enemy_cannot_chase_the_entity)
-	life_system_enemy.connect("damage_done", the_enemy_just_lost_a_life)
+	life_system_enemy.connect("damage_was_done_to_the_entity", the_enemy_just_lost_a_life)
 	attack_logic_nagonford.connect("attack_started", the_enemy_has_just_attacked)
 	attack_logic_nagonford.connect("attack_ended", func() -> void: the_enemy_is_attacking = false)
 	life_system_enemy.connect("the_entity_has_just_died", func() -> void: the_enemy_just_died = start_death_animation(true))

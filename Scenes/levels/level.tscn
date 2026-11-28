@@ -2353,11 +2353,6 @@ anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=232407076]
-color = Color(0.22670749, 0.22670749, 0.22670746, 1)
-blend_mode = 2
-shadow_enabled = true
-
 [node name="LightingStructure" type="Node2D" parent="." unique_id=2089040152]
 
 [editable path="Entities/Player"]

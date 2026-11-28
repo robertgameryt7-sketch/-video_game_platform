@@ -207,7 +207,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_slm8h")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"Dead",
 "speed": 5.0
 }, {
@@ -316,6 +316,7 @@ invulnerability_timer = NodePath("../../../Timers/RecoveryFromDamage")
 
 [node name="MovementLogicEnemies" parent="ScriptsEnemy/PrimaryLogicEnemies" parent_id_path=PackedInt32Array(445507148) index="1" unique_id=1590768279]
 script = ExtResource("3_wt0hu")
+speed_of_the_enemy = 50.0
 
 [node name="DetectionLogicEnemies" parent="ScriptsEnemy/PrimaryLogicEnemies" parent_id_path=PackedInt32Array(445507148) index="2" unique_id=23613322]
 script = ExtResource("4_3ncqv")

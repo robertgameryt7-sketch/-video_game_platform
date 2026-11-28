@@ -7,6 +7,5 @@ signal apply_gravity_player(velocity: Vector2)
 func _physics_process(_delta: float) -> void:
 	apply_gravity()
 
-
 func apply_gravity():
 	emit_signal("apply_gravity_player", gravity)

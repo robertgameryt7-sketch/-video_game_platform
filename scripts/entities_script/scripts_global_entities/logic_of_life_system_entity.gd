@@ -5,7 +5,7 @@ class_name LogicLifeSystemEntity
 signal damage_was_done_to_the_entity
 
 # Esta función sirve para que otros scripts dependiendo de la logica que necesiten. que variable current_health tiene el valor de 0 o un valor negativo. Lo cual significa que la entidad acaba de morir.
-signal the_entity_has_just_died()
+signal the_entity_has_just_died
 
 # Estas tres variables van a poder ser costumizadas dependiendo de lo que requiera la entidad y su logica.
 
@@ -19,48 +19,21 @@ signal the_entity_has_just_died()
 # Esta variable a exportar sirve como verificación a los segundos los segundos los cuales tiene que tener la variable invulnerability_timer
 @export var invulnerability_time: float
 
-# Esta variable se encarga de almacenar la vida total la cual tiene la entidad dependiendo de toda la logicaa que sucede dentro del código.
+# Esta variable se encarga de almacenar la vida total la cual tiene la entidad dependiendo de toda la logica que sucede dentro del código.
 # Esta variable siempre va  a tener el valor de max_health al empezar el videojuego
 # Es una variable de tipo Float para diferentes tipos de enemigos los cuales necesiten un formato distinto de vidas.
 # Para asegurar que el nuevo valor de la variable (dependiendo si  es modificada dependiendo de la logica del script) se vuelve de manera global el nuevo dato. realizamos el metodo set() el cual tiene como objetivo retornar el nuevo valor de la variable de manera global en al función return_to_the_new_life_of_the_entity y el parametro el cual se le este pasando es el nuevo valor de vida de la entidad.
 
-var current_health: int:
-	set(new_entity_life_value):
-		if current_health == new_entity_life_value:
-			return
-		current_health = return_to_the_new_life_of_the_entity(new_entity_life_value)
-
-var the_entity_is_invincible: bool = false:
-	set(new_boolean_value):
-		the_entity_is_invincible = return_the_entity_is_invincible(new_boolean_value)
+var current_health: int
 
 func  _ready() -> void:
 	current_health = max_health
 
-# Esta función sirve como apoyo para modificar la variable current_health a nivel de todo el script. Dependiendo del parametro que reciba "new_entity_life_value"
-
-# Esta función tiene la responsabilidad de retornar a nivel global el nuevo valor de la variable "the_entity_is_invincible" dependiendo del valor el cual se le haya asignado en la logica de nuestro script.
-# Parametros: Nuevo valor booleando de la variable "new_entity_value"
-# Si el nuevo valor es verdadero va a retornar True
-# Si no es el caso va a retornar false
-
-func return_the_entity_is_invincible(new_value) -> bool:
-	if new_value == true:
-		return true
-	else: 
-		return false
-
-func return_to_the_new_life_of_the_entity(new_entity_life_value) -> int:
-	current_health = new_entity_life_value
-	return current_health
-
-
 func take_damage(amount: int) -> void:
-	if enemy_damage_check(amount) or is_invincible_the_entity() == false:
+	if enemy_damage_check(amount) or is_invincible_the_entity():
 		return 
 	else:
 		current_health = subtract_the_new_life_of_the_entity(amount)
-		the_entity_is_invincible = true
 		invulnerability_timer.start()
 		life_event_notifier()
 
@@ -76,8 +49,8 @@ func life_event_notifier() -> void:
 
 # Esta función se dedica a restar dependiendo del parametro que reciba (amount_of_damage) a la variable global "current_health", retornando el nuevo valor que va a recibir current_health a valor global.
 
-func subtract_the_new_life_of_the_entity(amount_of_damage) -> int:
-	current_health -= amount_of_damage
+func subtract_the_new_life_of_the_entity(amount) -> int:
+	current_health = mini(current_health - amount, max_health)
 	return current_health
 
 # Esta función booleana tiene el proposito de verificar si la variable current_health tiene un valor negativo o es igual a cero lo ual significa que la entidad acaba de morir.
@@ -97,10 +70,8 @@ func is_dead_the_entity() -> bool:
 
 func is_invincible_the_entity() -> bool:
 	if invulnerability_timer.time_left <  invulnerability_time:
-		print("El condicional de la función is_invincible_the_entity es igual a true", invulnerability_timer.time_left)
 		return true
 	else:
-		print("El condicional de la función is_invincible_the_entity es igual a false", invulnerability_timer.time_left)
 		return false
 
 # Esta función se dedica a verificar dependiendo del valor del parametro que recibie "amount". Si se puede realizar una logica respectiva en el codigo

@@ -8,8 +8,12 @@ signal the_drone_explosion_animation_has_just_finished()
 
 func _ready() -> void:
 	damage_logic_drone_script.connect("warning_of_the_drone_explosion", activate_drone_explosion_animation)
-	detection_logic_enemy.connect("the_drone_just_exploded_due_to_collision_with_a_entity", activate_drone_explosion_animation)
-	life_system_enemies.connect("the_drone_lost_all_its_lives", activate_drone_explosion_animation)
+	detection_logic_enemy.connect("the_drone_is_going_to_explode", activate_drone_explosion_animation)
+	life_system_enemies.connect("the_entity_has_just_died", activate_drone_explosion_animation)
+
+# Esta función se encarga de reproducir la animación de explosión del drone cuando  es llamada. Además de avisar cuando la animación de explosión haya finalizado.
+# Va a emitir la señal de  "the_drone_explosion_animation_has_just_finished" para indicar que la explosión del drone acaba de finalizar.
+# Esto sirve para indicar al script del characterBody2D de la entidad realiza el metodo qu
 
 func activate_drone_explosion_animation() -> void:
 	animations_sprites_drone.play("explosion_animation_drone")

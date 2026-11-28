@@ -8,10 +8,8 @@ signal send_the_parent_script_data_to_all_child_scripts(enemy_structure_body: Ch
 @onready var detection_logic_enemies_script: Node2D = %DetectionLogicEnemies
 @onready var life_system_enemy: Node2D = %LifeSystemEnemies
 
-
 func _ready() -> void:
 	inject_all_the_data_into_itself_to_send_it_to_other_scripts()
-
 
 func inject_all_the_data_into_itself_to_send_it_to_other_scripts() -> void:
 	var primary_enemy_data: CharacterBody2D = self

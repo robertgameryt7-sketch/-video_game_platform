@@ -31,7 +31,7 @@ func _ready() -> void:
 	detection_logic_enemy.connect("an_entity_has_just_been_registered", receive_the_data_from_the_target_entity)
 	detection_logic_enemy.connect("the_entity_has_just_withdrawn_from_the_collision_area", forget_the_entity_data)
 	detection_logic_enemy.connect("an_entity_has_just_entered_the_attack_area", an_entity_has_just_entered_the_collision_range)
-	life_system_enemy.connect("damage_done", _on_enemy_hurt)
+	life_system_enemy.connect("damage_was_done_to_the_entity", _on_enemy_hurt)
 	animation_sprite_2d.connect("frame_changed", _on_sprite_frame_changed)
 	animation_sprite_2d.connect("animation_finished", _on_sprite_animation_finished)
 	_cool_down_timer.timeout.connect(_on_cool_down_finished)
@@ -40,7 +40,9 @@ func _physics_process(_delta: float) -> void:
 	if _state == State.READY and is_target_in_attack_range():
 		_start_attack()
 
-# Verifica si el enemigo se encuentra en la posición exacta para poder atacar al jugador
+# Esta función verifica que si el objetivo de la entidad enemiga (el jugador). Su valor posicional en el Vector2 es menor a 40 en el eje "x" y "y". Para poder retornar True.
+# Va a retornar false si no existe ningún valor valido en la variable _target_entity o si no cuimple con los requisitos para poder ser True. (El valor posicional de la entidad sea menor a la posición 40 en el eje "x" y "y"). 
+
 func is_target_in_attack_range() -> bool:
 	if not is_instance_valid(_target_entity):
 		return false
@@ -62,7 +64,6 @@ func change_animation_to_attack() -> void:
 	animation_sprite_2d.animation = ATTACK_ANIMATION
 
 func _finish_attack() -> void:
-	print("La función de ataca debio de haber finalizado gracias a la función _finish_attack");
 	var was_attacking: bool = _state == State.ATTACKING
 	area_attack_detection.set_deferred("monitoring", false)
 	_state = State.COOLDOWN

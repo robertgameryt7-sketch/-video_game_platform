@@ -9,9 +9,11 @@ signal the_enemy_just_moved()
 
 @onready var parent_script_enemy: CharacterBody2D = $"../../.."
 
-@export var speed_of_the_enemy: float = 50.00
+# Recuerda definir la variable de velocidad del enemigo.
+# Dependiendo de las capacidades las cuales tenga el enemigo va a poder moverse mas rapido o mas lento.
+# Si no se asigna ningún valor a esta variable el enemigo simplemente no se va a mover.
 
-
+@export var speed_of_the_enemy: float 
 
 var target_entity: CharacterBody2D = null
 
@@ -20,3 +22,7 @@ func  obtain_the_objective_position_of_the_entity(registered_entity: CharacterBo
 
 func clean_the_target_of_the_entity_data() -> void:
 	target_entity = null
+
+func perform_enemy_movement_towards_the_player() -> void:
+	if target_entity != null and is_instance_valid(target_entity):
+		pass

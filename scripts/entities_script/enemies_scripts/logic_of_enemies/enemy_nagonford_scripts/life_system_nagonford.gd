@@ -5,6 +5,8 @@ extends LogicLifeSystemEntity
 # Necesitamos el script de animation_logica_nagonford para mandar a llamarla dependiendo de lo que este script necesita avisarle.
 @onready var animation_logic_nagonford: Node2D =  %AnimationLogicNagonFord
 
+var the_entity_is_invincible: bool = false
+
 # Esta variable booleana sirve para verificar si el enemigo se encuentra en el estado de invencible actualmente. 
 # El estado de invencible sirve para que el jugador no puede matar al enemigo de manera muy rapida. Esperando aproximadamente medio segundo para poder volver a atacarlo.
 
