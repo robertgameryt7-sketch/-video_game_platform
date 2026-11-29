@@ -32,6 +32,7 @@ script = ExtResource("4_0mwxo")
 [node name="EnemyCollisionDetectors" type="Node2D" parent="." unique_id=2070385169]
 
 [node name="AreaDetectorEntity" type="Area2D" parent="EnemyCollisionDetectors" unique_id=1608587894]
+unique_name_in_owner = true
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EnemyCollisionDetectors/AreaDetectorEntity" unique_id=1009288413]
@@ -42,6 +43,3 @@ collision_layer = 0
 
 [connection signal="send_the_parent_script_data_to_all_child_scripts" from="." to="ScriptsEnemy/PrimaryLogicEnemies/MovementLogicEnemies" method="obtain_the_enemy_data"]
 [connection signal="an_entity_has_just_been_registered" from="ScriptsEnemy/PrimaryLogicEnemies/DetectionLogicEnemies" to="." method="send_enemy_current_position"]
-[connection signal="the_entity_has_just_withdrawn_from_the_collision_area" from="ScriptsEnemy/PrimaryLogicEnemies/DetectionLogicEnemies" to="." method="clean_the_target_of_the_entity_found"]
-[connection signal="body_entered" from="EnemyCollisionDetectors/AreaDetectorEntity" to="ScriptsEnemy/PrimaryLogicEnemies/DetectionLogicEnemies" method="an_entity_was_detected_from_the_enemy_detection_area"]
-[connection signal="body_exited" from="EnemyCollisionDetectors/AreaDetectorEntity" to="ScriptsEnemy/PrimaryLogicEnemies/DetectionLogicEnemies" method="entity_has_just_left_the_enemy_detection_area"]

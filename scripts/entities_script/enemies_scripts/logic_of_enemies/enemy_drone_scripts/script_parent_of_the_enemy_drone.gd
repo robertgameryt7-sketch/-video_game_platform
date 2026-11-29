@@ -6,7 +6,7 @@ extends EnemiesLogicParentScript
 
 func _ready() -> void:
 	animation_logic_drone_script.connect("the_drone_explosion_animation_has_just_finished", destroy_drone_after_the_explosion_animation)
-	movement_logic_enemy.connect("send_enemy_target_movement", perform_movement_received_from_the_enemy)
+	movement_logic_enemy.send_enemy_target_movement.connect(perform_movement_received_from_the_enemy)
 
 # Esta función se dedica a realizar el metodo "queue_free". Para desaparecer a la entidad para que ya no realice sus funciones programadas. En otras palabras acaba de morir.
 func destroy_drone_after_the_explosion_animation() -> void:

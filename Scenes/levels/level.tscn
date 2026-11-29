@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cgh7234wked4l" path="res://graphics/tilesets/walls.png" id="3_5e0y8"]
 [ext_resource type="Script" uid="uid://crvikbako4h6f" path="res://scripts/levels_scripts/level_logic_children/logic_projectile_appearance_level.gd" id="3_d6e32"]
 [ext_resource type="Texture2D" uid="uid://c7v0ifpdabs2i" path="res://graphics/tilesets/subway.png" id="4_5pa0r"]
+[ext_resource type="PackedScene" uid="uid://dbwb0qjv700rd" path="res://Scenes/entities/Enemies/scenes_of_all_different_types_of_enemies/enemy_drone.tscn" id="5_4dm02"]
 [ext_resource type="PackedScene" uid="uid://c3v3tlatcp7xd" path="res://Scenes/entities/Enemies/scenes_of_all_different_types_of_enemies/enemy_nagonford.tscn" id="6_4dm02"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5pa0r"]
@@ -2327,8 +2328,11 @@ metadata/_edit_lock_ = true
 
 [node name="Enemies" type="Node2D" parent="Entities" unique_id=74186300]
 
+[node name="Drone" parent="Entities/Enemies" unique_id=2093264737 instance=ExtResource("5_4dm02")]
+position = Vector2(266, 402)
+
 [node name="NagonFord" parent="Entities/Enemies" unique_id=740508268 instance=ExtResource("6_4dm02")]
-position = Vector2(376, 433)
+position = Vector2(381, 433)
 
 [node name="Player" parent="Entities" unique_id=976527213 instance=ExtResource("1_6k836")]
 position = Vector2(91, 413)

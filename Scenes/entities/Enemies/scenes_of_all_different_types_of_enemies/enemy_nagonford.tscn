@@ -11,8 +11,9 @@
 [ext_resource type="Texture2D" uid="uid://jj2lk7gh3quu" path="res://graphics/characters/Minotaur_1/Walk.png" id="5_jo1qh"]
 [ext_resource type="Script" uid="uid://wva0hyi8kl6n" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/life_system_nagonford.gd" id="8_itwt2"]
 [ext_resource type="Script" uid="uid://cikyowaqc60c0" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/gravity_logic_nagonford.gd" id="11_2i214"]
-[ext_resource type="Script" uid="uid://b8iihtvli6me7" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/animation_logic_nagonford.gd" id="12_2la11"]
+[ext_resource type="Script" uid="uid://b8iihtvli6me7" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/animation_scripts_nagonford/main_animation_logic_nagonford.gd" id="12_2la11"]
 [ext_resource type="Script" uid="uid://b4nuhmb2h0kwt" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/attack_logic_nagonford.gd" id="12_ito1s"]
+[ext_resource type="Script" uid="uid://b06xo6rrrqmbf" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/animation_scripts_nagonford/attack_animation_logic_nagonford.gd" id="12_iu81e"]
 [ext_resource type="Script" uid="uid://y45gqunlo1vs" path="res://scripts/entities_script/enemies_scripts/logic_of_enemies/enemy_nagonford_scripts/distance_checker_nagonford.gd" id="15_iu81e"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_iu81e"]
@@ -292,7 +293,7 @@ animations = [{
 size = Vector2(303, 103)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iu81e"]
-size = Vector2(68, 42)
+size = Vector2(56, 42)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_itwt2"]
 radius = 16.0
@@ -306,13 +307,13 @@ unique_name_in_owner = true
 position = Vector2(0, -40)
 scale = Vector2(0.49218747, 0.6171875)
 sprite_frames = SubResource("SpriteFrames_3ncqv")
-animation = &"Dead"
+animation = &"Walk"
 autoplay = "Idle"
+frame_progress = 0.26233208
 
-[node name="LifeSystemEnemies" parent="ScriptsEnemy/PrimaryLogicEnemies" parent_id_path=PackedInt32Array(445507148) index="0" unique_id=1352033150 node_paths=PackedStringArray("invulnerability_timer")]
+[node name="LifeSystemEnemies" parent="ScriptsEnemy/PrimaryLogicEnemies" parent_id_path=PackedInt32Array(445507148) index="0" unique_id=1352033150]
 script = ExtResource("8_itwt2")
 max_health = 5
-invulnerability_timer = NodePath("../../../Timers/RecoveryFromDamage")
 
 [node name="MovementLogicEnemies" parent="ScriptsEnemy/PrimaryLogicEnemies" parent_id_path=PackedInt32Array(445507148) index="1" unique_id=1590768279]
 script = ExtResource("3_wt0hu")
@@ -323,20 +324,26 @@ script = ExtResource("4_3ncqv")
 
 [node name="NagonFordLogicScripts" type="Node2D" parent="ScriptsEnemy" parent_id_path=PackedInt32Array(1185160166) index="1" unique_id=597804003]
 
-[node name="AttackLogicNagonFord" type="Node2D" parent="ScriptsEnemy/NagonFordLogicScripts" index="0" unique_id=795201258]
+[node name="AnimationsLogic" type="Node2D" parent="ScriptsEnemy/NagonFordLogicScripts" index="0" unique_id=1784439166]
+
+[node name="MainAnimationLogic" type="Node2D" parent="ScriptsEnemy/NagonFordLogicScripts/AnimationsLogic" index="0" unique_id=909069350]
+unique_name_in_owner = true
+script = ExtResource("12_2la11")
+
+[node name="AttackAnimationLogic" type="Node" parent="ScriptsEnemy/NagonFordLogicScripts/AnimationsLogic" index="1" unique_id=407096037]
+unique_name_in_owner = true
+script = ExtResource("12_iu81e")
+
+[node name="AttackLogicNagonFord" type="Node2D" parent="ScriptsEnemy/NagonFordLogicScripts" index="1" unique_id=795201258]
 unique_name_in_owner = true
 script = ExtResource("12_ito1s")
 
-[node name="DetectionLogicNagonFord" type="Node2D" parent="ScriptsEnemy/NagonFordLogicScripts" index="1" unique_id=348412429]
+[node name="DetectionLogicNagonFord" type="Node2D" parent="ScriptsEnemy/NagonFordLogicScripts" index="2" unique_id=348412429]
 unique_name_in_owner = true
 script = ExtResource("4_3ncqv")
 
-[node name="GravityLogicNagonFord" type="Node2D" parent="ScriptsEnemy/NagonFordLogicScripts" index="2" unique_id=1605899313]
+[node name="GravityLogicNagonFord" type="Node2D" parent="ScriptsEnemy/NagonFordLogicScripts" index="3" unique_id=1605899313]
 script = ExtResource("11_2i214")
-
-[node name="AnimationLogicNagonFord" type="Node2D" parent="ScriptsEnemy/NagonFordLogicScripts" index="3" unique_id=909069350]
-unique_name_in_owner = true
-script = ExtResource("12_2la11")
 
 [node name="DistanceCheckerNagonFord" type="Node2D" parent="ScriptsEnemy/NagonFordLogicScripts" index="4" unique_id=1542989487]
 unique_name_in_owner = true
@@ -366,11 +373,6 @@ position = Vector2(0, -21)
 shape = SubResource("RectangleShape2D_iu81e")
 
 [node name="CoolDownTimer" type="Timer" parent="Timers" parent_id_path=PackedInt32Array(1289967230) index="0" unique_id=1954075875]
-unique_name_in_owner = true
-wait_time = 0.5
-one_shot = true
-
-[node name="RecoveryFromDamage" type="Timer" parent="Timers" parent_id_path=PackedInt32Array(1289967230) index="1" unique_id=1282401671]
 unique_name_in_owner = true
 wait_time = 0.5
 one_shot = true

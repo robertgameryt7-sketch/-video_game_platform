@@ -125,7 +125,8 @@ collision_layer = 4
 collision_mask = 11
 script = ExtResource("2_bx3td")
 
-[node name="AnimationDrone" type="AnimatedSprite2D" parent="SpriteEnemies" parent_id_path=PackedInt32Array(1743623015) index="1" unique_id=1196915356]
+[node name="AnimatedSprite2dDrone" type="AnimatedSprite2D" parent="SpriteEnemies" parent_id_path=PackedInt32Array(1743623015) index="1" unique_id=1196915356]
+unique_name_in_owner = true
 sprite_frames = SubResource("SpriteFrames_ray1q")
 animation = &"normal_animation_drone"
 autoplay = "normal_animation_drone"
@@ -133,9 +134,6 @@ autoplay = "normal_animation_drone"
 [node name="LifeSystemEnemies" parent="ScriptsEnemy/PrimaryLogicEnemies" parent_id_path=PackedInt32Array(445507148) index="0" unique_id=1352033150]
 script = ExtResource("10_7djpf")
 max_health = 3
-invulnerability_timer = Object(Timer,"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","process_callback":1,"wait_time":0.8,"one_shot":false,"autostart":false,"ignore_time_scale":false,"script":null)
-
-invulnerability_time = 0.8
 
 [node name="MovementLogicEnemies" parent="ScriptsEnemy/PrimaryLogicEnemies" parent_id_path=PackedInt32Array(445507148) index="1" unique_id=1590768279]
 script = ExtResource("6_y4mso")
@@ -184,7 +182,6 @@ wait_time = 0.5
 wait_time = 0.8
 
 [node name="EnemyBodyCollision" parent="." index="5" unique_id=1752689549]
-visible = false
 shape = SubResource("CircleShape2D_y4mso")
 
 [node name="LightingStructureDrone" type="Node2D" parent="." index="6" unique_id=1496418514]

@@ -16,9 +16,6 @@ signal the_entity_has_just_died
 # Tambien para indicarnos si el tiempo de invulnerabilidad acaba de terminar para desabilitar el modo de invencibilidad de la entidad. 
 @export var invulnerability_timer: Timer
 
-# Esta variable a exportar sirve como verificación a los segundos los segundos los cuales tiene que tener la variable invulnerability_timer
-@export var invulnerability_time: float
-
 # Esta variable se encarga de almacenar la vida total la cual tiene la entidad dependiendo de toda la logica que sucede dentro del código.
 # Esta variable siempre va  a tener el valor de max_health al empezar el videojuego
 # Es una variable de tipo Float para diferentes tipos de enemigos los cuales necesiten un formato distinto de vidas.
@@ -34,7 +31,8 @@ func take_damage(amount: int) -> void:
 		return 
 	else:
 		current_health = subtract_the_new_life_of_the_entity(amount)
-		invulnerability_timer.start()
+		if is_instance_valid(invulnerability_timer):
+			invulnerability_timer.start()
 		life_event_notifier()
 
 # Esta función se dedica a avisar a los demás scripts sobre la cantidad actual de la vida de la entidad dependiendo de los requisitos los cuales se este pidiendo dentro de la función.
@@ -63,16 +61,15 @@ func is_dead_the_entity() -> bool:
 	else:
 		return false
 
-# Esta función se dedica a verificar si el Timer el cual verifica que la entidad es invencible, es menor a a la cantidad de la variable invulnerability_time la cual es el limite del tiempo de invisibilidad de la entidad.
-# De esta manera verificamos que aun la entidad no ha terminado de completar su tiempo de invencibilidad.
-# Va retornar true si  el el tiempo del timer "invulnerability_timer".time_left es menor a la cantidad de invulnerability_time
-# Si no es el caso va a retornar false en cualquier otro caso.
+# Esta función booleana se dedica a verificar si el nodo timer esta corriendo de "invulnerability_timer" atravez del metodo is_stopped().
+# Va a devolver true si el timer no esta detenido o no se ha iniciado.
+# Si no es el caso va a devolver False.
+# Objetivo: Verificar que la entidad es invicible.
 
 func is_invincible_the_entity() -> bool:
-	if invulnerability_timer.time_left <  invulnerability_time:
-		return true
-	else:
+	if invulnerability_timer == null:
 		return false
+	return not invulnerability_timer.is_stopped()
 
 # Esta función se dedica a verificar dependiendo del valor del parametro que recibie "amount". Si se puede realizar una logica respectiva en el codigo
 # La función va a retornar true el valor el cual se quiere quitar de vida es negativo o si la entidad esta muerta.

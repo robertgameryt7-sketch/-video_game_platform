@@ -3,7 +3,7 @@
 extends LogicLifeSystemEntity
 
 # Necesitamos el script de animation_logica_nagonford para mandar a llamarla dependiendo de lo que este script necesita avisarle.
-@onready var animation_logic_nagonford: Node2D =  %AnimationLogicNagonFord
+@onready var animation_logic_nagonford: Node2D =  %MainAnimationLogic
 
 var the_entity_is_invincible: bool = false
 
@@ -12,8 +12,8 @@ var the_entity_is_invincible: bool = false
 
 func  _ready() -> void:
 	current_health = max_health
-	animation_logic_nagonford.connect("the_damage_animation_received_has_just_started",  the_entity_is_going_to_be_invincible)
-	animation_logic_nagonford.connect("the_animation_of_damage_received_just_finished", the_entity_is_no_longer_invincible)
+	animation_logic_nagonford.damage_animation_start.connect(the_entity_is_going_to_be_invincible)
+	animation_logic_nagonford.damage_animation_finish.connect(the_entity_is_no_longer_invincible)
 
 # Esta función se dedica a modificar la variable booleana the_entity_is_invincible a true. Lo cual significa que la entidad acaba de volverse invencible.
 # La función es llamada cuando la animación es el estado de herido. Atravez de una señal desde el script  animation_logic_nagonford.

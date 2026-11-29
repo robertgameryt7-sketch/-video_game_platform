@@ -119,7 +119,6 @@ unique_name_in_owner = true
 script = ExtResource("6_kx03k")
 max_health = 3
 invulnerability_timer = NodePath("../../Timers/PlayerInvulnerabilityTimer")
-invulnerability_time = 0.5
 
 [node name="GravitySystemPlayer" type="Node2D" parent="ScriptsPlayer" unique_id=224561633]
 unique_name_in_owner = true
@@ -161,7 +160,7 @@ autoplay = &"Idle"
 [node name="PlayerCamera" type="Node2D" parent="." unique_id=1356677545]
 
 [node name="Camera2D" type="Camera2D" parent="PlayerCamera" unique_id=1753806093]
-zoom = Vector2(4, 4)
+zoom = Vector2(3.5, 3.5)
 script = ExtResource("7_hmetm")
 
 [node name="PlayerCameraScripts" type="Node2D" parent="PlayerCamera" unique_id=1549598883]
